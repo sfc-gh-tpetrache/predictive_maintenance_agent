@@ -13,6 +13,36 @@ A Snowflake Cortex Agent for IoT predictive maintenance. It combines:
 
 Everything is created in a single schema: `PREDICTIVE_MAINTENANCE_DEMO.IOT`.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    User["User in Cowork / Snowsight Agents"] --> Agent["PREDICTIVE_MAINTENANCE_AGENT"]
+
+    Agent -->|"data Q and A"| Analyst["Cortex Analyst tool: machine-maintenance-data"]
+    Agent -->|"resolve exact MACHINE_ID"| Lookup["Cortex Search tool: machine-lookup"]
+    Agent -->|"failure risk / health check"| Skill["Skill: predictive-maintenance-prediction"]
+
+    Analyst --> SV["Semantic view: MACHINE_MAINTENANCE"]
+    SV --> Tables[("MACHINE_SENSORS / MACHINE_FAILURES / DIM_MACHINES")]
+
+    Lookup --> Search["Cortex Search service: MACHINE_ID_SEARCH"]
+    Search --> Dim[("DIM_MACHINES")]
+
+    Skill -->|"calls with resolved MACHINE_ID"| Proc["Custom tool: PREDICT_MACHINE_FAILURE (stored procedure, AI_WH)"]
+    Proc -->|"reads latest readings, builds 3-day lag features"| Sensors[("MACHINE_SENSORS")]
+    Proc -->|"model.run in AI_WH"| Model[("Model Registry: PREDICTIVE_MAINTENANCE_MODEL @ PRODUCTION")]
+
+    Notebook["train.ipynb (offline, one-time)"] -->|"registers"| Model
+    Notebook -->|"builds"| FS[("Feature Store: MACHINE_SENSORS_LAG_FEATURES")]
+```
+
+Flow: the agent routes data questions to Cortex Analyst; for a specific machine it first
+resolves the exact `MACHINE_ID` via `machine-lookup`, then the prediction skill calls the
+`PREDICT_MACHINE_FAILURE` stored procedure, which builds the lag features and runs the
+registered model in the warehouse and returns a plain-text verdict.
+
+
 ## Prerequisites
 
 - A Snowflake connection in `~/.snowflake/connections.toml`. Scripts default to the
