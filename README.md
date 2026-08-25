@@ -57,7 +57,7 @@ agent-skills/predictive-maintenance-prediction/SKILL.md
 
 ## Testing the agent
 
-After step 6, open the agent (Snowsight → AI & ML → Agents, or Snowflake Intelligence) and
+After step 6, open the agent (Snowsight → AI & ML → Agents, or Cowork) and
 try these three questions. Together they exercise every tool:
 
 1. **Semantic view (Cortex Analyst):**
@@ -85,6 +85,10 @@ try these three questions. Together they exercise every tool:
    A follow-up to the prediction. Should use the `machine-maintenance-data` (Cortex
    Analyst) tool to return recent `SENSOR_1/2/3` readings (or their daily averages) for the
    machine, showing the sensor drift behind the failure verdict.
+
+   Example output:
+
+   ![Recent sensor readings driving the prediction](image.png)
 
 5. **A machine that should be predicted to fail:**
    > Will MACHINE_0185 fail in the next day?
