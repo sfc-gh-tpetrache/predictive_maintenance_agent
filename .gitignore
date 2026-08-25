@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# Cortex Code local state (plans, settings) — local tooling, not part of the app
+.snowflake/
+
+# Never commit credentials (in case one ever lands here)
+connections.toml
+*.pem
+*.p8
