@@ -1,6 +1,6 @@
 ---
 name: predictive-maintenance-prediction
-description: "Answer machine failure-risk questions for a specific machine. Resolves the machine to an exact MACHINE_ID, calls the PREDICT_MACHINE_FAILURE custom tool (which runs the trained model in the warehouse), and explains the result in plain text. Triggers: failure risk, will machine X fail, predict maintenance, predict failure, machine health, is machine X going to fail, maintenance prediction, failure prediction."
+description: "Answer machine failure-risk and health-check questions for a specific machine. Resolves the machine to an exact MACHINE_ID, calls the PREDICT_MACHINE_FAILURE custom tool (which runs the trained model in the warehouse), and explains the result in plain text. Triggers: failure risk, will machine X fail, predict maintenance, predict failure, machine health, machine health check, health check, healthcheck, check the health of machine X, is machine X going to fail, is machine X ok, maintenance prediction, failure prediction."
 ---
 
 # Predictive Maintenance — Machine Failure Prediction

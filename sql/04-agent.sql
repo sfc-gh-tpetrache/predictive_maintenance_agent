@@ -96,6 +96,7 @@ $$
   "skills": [
     {
       "name": "predictive-maintenance-prediction",
+      "description": "Answer machine failure-risk and health-check questions for a specific machine. Resolves the machine to an exact MACHINE_ID, calls the predict_machine_failure custom tool (which runs the trained model in the warehouse), and explains the result in plain text. Triggers: failure risk, will machine X fail, predict maintenance, predict failure, machine health, machine health check, health check, healthcheck, is machine X going to fail, is machine X ok, maintenance prediction, failure prediction.",
       "source": {
         "type": "STAGE",
         "path": "@PREDICTIVE_MAINTENANCE_DEMO.IOT.SKILL_STAGE/skills/predictive-maintenance-prediction"
